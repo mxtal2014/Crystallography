@@ -6,7 +6,7 @@
   "use strict";
 
   // Paste your deployed Google Apps Script Web App URL here:
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYwNjXxeKDSEcFL-YwN0loNY2QLuOmGj7wWtceIkHBhuhLj9AmB1bLYMcgW4ATRgM50A/exec";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyl-_Cl79nbv61CtvJ5gEOncTSEikZp0L31WTOFW4sKSUeWbLyfGNq0gGMJaS_vKaXNBw/exec";
 
   const QUIZ_PAGE_SIZE = 10;
 
