@@ -6,7 +6,7 @@
   "use strict";
 
   // Paste your deployed Google Apps Script Web App URL here:
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfzjiXPBf52rRZfGmGqsJPYNSt3guHERw5Gg1wbBKmnX8cjF8X6-6blC-eoGPyRCV0/exec";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYwNjXxeKDSEcFL-YwN0loNY2QLuOmGj7wWtceIkHBhuhLj9AmB1bLYMcgW4ATRgM50A/exec";
 
   const QUIZ_PAGE_SIZE = 10;
 
@@ -250,6 +250,10 @@
      ------------------------------------------------------------------------ */
   let ownerToken = "";
 
+  function isLocalBackendHost() {
+    return window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  }
+
   function setStatus(el, kind, msg) {
     if (!el) return;
     el.className = "msg-status" + (kind ? ` ${kind}` : "");
@@ -265,7 +269,10 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "YOUR_WEB_APP_URL") {
+      const isLocalBackend = isLocalBackendHost();
+      const hasScriptUrl = Boolean(APPS_SCRIPT_URL && APPS_SCRIPT_URL !== "YOUR_WEB_APP_URL");
+
+      if (!isLocalBackend && !hasScriptUrl) {
         setStatus(statusEl, "err", "Apps Script URL is not configured yet.");
         return;
       }
@@ -282,51 +289,24 @@
       setStatus(statusEl, "", "");
 
       try {
-        // When running on the local/self-hosted Python server (server.py),
-        // post directly to /api/messages so messages appear in Owner Inbox
-        // and trigger server-side email notifications to OWNER_EMAIL.
-        const isLocalBackend = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-        let resp, data;
+        const endpoint = isLocalBackend ? "/api/messages" : APPS_SCRIPT_URL;
+        const headers = isLocalBackend
+          ? { "Content-Type": "application/json" }
+          : { "Content-Type": "text/plain;charset=utf-8" };
 
-        if (isLocalBackend) {
-          resp = await fetch("/api/messages", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          data = await resp.json().catch(() => ({}));
-          if (!resp.ok || !data.ok) {
-            setStatus(statusEl, "err", data.error || t("msgErrGeneric"));
-          } else {
-            setStatus(statusEl, "ok", t("msgSentOk"));
-            form.reset();
-          }
-        } else if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== "YOUR_WEB_APP_URL") {
-          resp = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          data = await resp.json().catch(() => ({}));
-          if (!resp.ok || data.status !== "ok") {
-            setStatus(statusEl, "err", data.error || t("msgErrGeneric"));
-          } else {
-            setStatus(statusEl, "ok", t("msgSentOk"));
-            form.reset();
-          }
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json().catch(() => ({}));
+        const isOk = resp.ok && (data.ok === true || data.status === "ok");
+
+        if (!isOk) {
+          setStatus(statusEl, "err", data.error || t("msgErrGeneric"));
         } else {
-          resp = await fetch("/api/messages", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            setStatus(statusEl, "err", data.error || t("msgErrGeneric"));
-          } else {
-            setStatus(statusEl, "ok", t("msgSentOk"));
-            form.reset();
-          }
+          setStatus(statusEl, "ok", t("msgSentOk"));
+          form.reset();
         }
       } catch (_err) {
         setStatus(statusEl, "err", t("msgErrGeneric") || "Failed to send message.");
@@ -351,6 +331,12 @@
     const countEl = document.getElementById("inbox-count-label");
 
     if (!openBtn || !modal) return;
+
+    if (!isLocalBackendHost()) {
+      openBtn.hidden = true;
+      modal.hidden = true;
+      return;
+    }
 
     function openModal() {
       modal.hidden = false;
@@ -584,6 +570,12 @@
     if (window.location.protocol === "file:") {
       viewsEl.textContent = "Local";
       uniqEl.textContent = "1";
+      return;
+    }
+
+    if (!isLocalBackendHost()) {
+      const pill = document.getElementById("view-counter-pill");
+      if (pill) pill.hidden = true;
       return;
     }
 
