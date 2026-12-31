@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crystallography — From Beginner to Advanced (EN / 中文)</title>
+  <meta name="description" content="Interactive bilingual (English & Chinese) crystallography textbook and simulation atlas covering crystal lattices, symmetry, Bragg's law, reciprocal space, Ewald sphere, and the phase problem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261229c" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" stroke="currentColor" stroke-width="2" fill="none" />
+          <polyline points="5,10.5 18,18 31,10.5" stroke="currentColor" stroke-width="1.6" />
+          <line x1="18" y1="18" x2="18" y2="33" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="18" cy="18" r="2.6" fill="var(--accent)" />
+          <circle cx="18" cy="3" r="2" fill="currentColor" />
+          <circle cx="31" cy="10.5" r="2" fill="currentColor" />
+          <circle cx="5" cy="10.5" r="2" fill="currentColor" />
+          <circle cx="31" cy="25.5" r="2" fill="currentColor" />
+          <circle cx="5" cy="25.5" r="2" fill="currentColor" />
+          <circle cx="18" cy="33" r="2" fill="currentColor" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="siteTitle">Crystallography</span>
+          <span class="brand-sub" data-i18n="siteSubtitle">Beginner to Advanced · Interactive Guide</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="Level navigation">
+        <a href="#level-beginner" class="nav-pill" data-i18n="navBeginner">Beginner</a>
+        <a href="#level-intermediate" class="nav-pill" data-i18n="navIntermediate">Intermediate</a>
+        <a href="#level-advanced" class="nav-pill" data-i18n="navAdvanced">Advanced</a>
+        <a href="#contact-owner" class="nav-pill" data-i18n="navContact">Message</a>
+        <a href="#citations" class="nav-pill" data-i18n="navCitations">Citations</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <span class="theme-icon-light">☀</span>
+          <span class="theme-icon-dark">☾</span>
+        </button>
+        <button type="button" id="mobile-toc-btn" class="icon-btn mobile-only" aria-label="Open table of contents">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Container -->
+  <div class="page-shell">
+    <!-- Left Sidebar Table of Contents -->
+    <aside id="sidebar-toc" class="sidebar" aria-label="Curriculum outline">
+      <div class="sidebar-inner">
+        <div class="toc-header">
+          <span data-i18n="tocTitle">Curriculum</span>
+          <button type="button" id="close-toc-btn" class="icon-btn mobile-only" aria-label="Close outline">✕</button>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-level badge-beginner" data-i18n="level1Label">Level 1 · Beginner</div>
+          <a href="#ch-1-1" class="toc-link" data-i18n="ch11Toc">1.1 What Is a Crystal?</a>
+          <a href="#nobel-prizes" class="toc-link" data-i18n="nobelToc">1.1b Nobel Prizes in X-ray Diffraction</a>
+          <a href="#ch-1-2" class="toc-link" data-i18n="ch12Toc">1.2 Crystal Systems &amp; Bravais Lattices</a>
+          <a href="#ch-1-3" class="toc-link" data-i18n="ch13Toc">1.3 Miller Indices &amp; Planes</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-level badge-intermediate" data-i18n="level2Label">Level 2 · Intermediate</div>
+          <a href="#ch-2-1" class="toc-link" data-i18n="ch21Toc">2.1 Point Groups &amp; Symmetry</a>
+          <a href="#ch-2-2" class="toc-link" data-i18n="ch22Toc">2.2 Space Groups &amp; Systematic Absences</a>
+          <a href="#ch-2-3" class="toc-link" data-i18n="ch23Toc">2.3 X-rays, Laue &amp; Bragg's Law</a>
+          <a href="#ch-2-4" class="toc-link" data-i18n="ch24Toc">2.4 Sources, Goniometers &amp; Detectors</a>
+          <a href="#ch-2-5" class="toc-link" data-i18n="ch25Toc">2.5 Synchrotron, Mapping &amp; Extreme XRD</a>
+          <a href="#ch-2-6" class="toc-link" data-i18n="ch26Toc">2.6 Neutron &amp; Laue Diffraction</a>
+          <a href="#ch-2-7" class="toc-link" data-i18n="ch27Toc">2.7 Crystallographic Databases</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-level badge-advanced" data-i18n="level3Label">Level 3 · Advanced</div>
+          <a href="#ch-3-1" class="toc-link" data-i18n="ch31Toc">3.1 Reciprocal Lattice &amp; Ewald Sphere</a>
+          <a href="#ch-3-2" class="toc-link" data-i18n="ch32Toc">3.2 Structure Factor &amp; Fourier Density</a>
+          <a href="#ch-3-3" class="toc-link" data-i18n="ch33Toc">3.3 The Phase Problem &amp; Refinement</a>
+          <a href="#ch-3-4" class="toc-link" data-i18n="ch34Toc">3.4 Errors, Pitfalls &amp; Validation</a>
+          <a href="#ch-3-5" class="toc-link" data-i18n="ch35Toc">3.5 Twinning &amp; Modulated Structures</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-level badge-neutral" data-i18n="resourcesLabel">Resources</div>
+          <a href="#knowledge-check" class="toc-link" data-i18n="quizToc">Self-Check Quiz</a>
+          <a href="#contact-owner" class="toc-link" data-i18n="contactToc">Private Message</a>
+          <a href="#citations" class="toc-link" data-i18n="citationsToc">Non-Profit Citations &amp; Links</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <section id="hero" class="hero-section">
+        <div class="hero-meta-row">
+          <div class="hero-kicker" data-i18n="heroKicker">Open Bilingual Scientific Atlas · EN / 繁體中文</div>
+          <div class="view-counter-pill" id="view-counter-pill" title="Website visitor counter">
+            <span data-i18n="lblSiteViews">Views</span>: <strong id="stat-total-views">—</strong>
+            <span>·</span>
+            <span data-i18n="lblUniqueVisitors">Visitors</span>: <strong id="stat-unique-visitors">—</strong>
+          </div>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">Crystallography: From Atomic Lattices to Fourier Phase Reconstruction</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Explore how symmetry, X-ray diffraction, and Fourier mathematics reveal the 3D atomic architecture of minerals, small molecules, and proteins. Manipulate 3D unit cells, Miller planes, Bragg wavefronts, and the Ewald sphere directly in your browser.
+        </p>
+        <div class="hero-welcome-box" data-i18n-html="heroWelcomeNote"></div>
+        <div class="hero-actions">
+          <a href="#level-beginner" class="btn btn-primary" data-i18n="heroStartBtn">Start from Beginner</a>
+          <a href="#lab-bravais" class="btn btn-secondary" data-i18n="heroLabBtn">Jump to Interactive 3D Labs</a>
+        </div>
+        <div class="hero-cards">
+          <a href="#level-beginner" class="track-card">
+            <div class="track-card-head">
+              <span class="track-badge badge-beginner" data-i18n="level1Tag">01 / BEGINNER</span>
+              <svg class="track-wireframe" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+                <polygon points="10,16 32,6 54,16 32,26" stroke="currentColor" stroke-width="1.1" />
+                <polyline points="10,16 10,32 32,42 54,32 54,16" stroke="currentColor" stroke-width="1.1" />
+                <line x1="32" y1="26" x2="32" y2="42" stroke="currentColor" stroke-width="1.1" />
+                <line x1="10" y1="32" x2="32" y2="22" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6" />
+                <line x1="54" y1="32" x2="32" y2="22" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6" />
+                <line x1="32" y1="6" x2="32" y2="22" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6" />
+                <polygon points="10,16 54,16 32,42" fill="currentColor" opacity="0.08" stroke="currentColor" stroke-width="0.9" />
+              </svg>
+            </div>
+            <h3 data-i18n="track1Title">Lattices &amp; Planes</h3>
+            <p data-i18n="track1Desc">Unit cells, 7 crystal systems, 14 Bravais lattices, and (hkl) Miller indices.</p>
+          </a>
+          <a href="#level-intermediate" class="track-card">
+            <div class="track-card-head">
+              <span class="track-badge badge-intermediate" data-i18n="level2Tag">02 / INTERMEDIATE</span>
+              <svg class="track-wireframe" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+                <line x1="8" y1="24" x2="56" y2="24" stroke="currentColor" stroke-width="1" />
+                <line x1="8" y1="34" x2="56" y2="34" stroke="currentColor" stroke-width="1" />
+                <polyline points="12,8 32,24 52,8" stroke="currentColor" stroke-width="1.1" />
+                <polyline points="12,18 32,34 52,18" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" />
+                <circle cx="18" cy="24" r="1.8" fill="currentColor" />
+                <circle cx="32" cy="24" r="1.8" fill="currentColor" />
+                <circle cx="46" cy="24" r="1.8" fill="currentColor" />
+                <circle cx="18" cy="34" r="1.8" fill="currentColor" />
+                <circle cx="32" cy="34" r="1.8" fill="currentColor" />
+                <circle cx="46" cy="34" r="1.8" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 data-i18n="track2Title">Symmetry &amp; Diffraction</h3>
+            <p data-i18n="track2Desc">32 point groups, 230 space groups, systematic absences, and Bragg's Law.</p>
+          </a>
+          <a href="#level-advanced" class="track-card">
+            <div class="track-card-head">
+              <span class="track-badge badge-advanced" data-i18n="level3Tag">03 / ADVANCED</span>
+              <svg class="track-wireframe" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+                <circle cx="32" cy="22" r="17" stroke="currentColor" stroke-width="1" />
+                <circle cx="32" cy="22" r="10" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.65" />
+                <line x1="12" y1="22" x2="52" y2="22" stroke="currentColor" stroke-width="0.65" opacity="0.5" />
+                <line x1="32" y1="3" x2="32" y2="41" stroke="currentColor" stroke-width="0.65" opacity="0.5" />
+                <circle cx="32" cy="22" r="1.8" fill="currentColor" />
+                <circle cx="44" cy="11" r="2" fill="currentColor" />
+                <circle cx="20" cy="33" r="1.6" fill="currentColor" opacity="0.8" />
+                <circle cx="47" cy="29" r="1.6" fill="currentColor" opacity="0.8" />
+                <circle cx="17" cy="14" r="1.6" fill="currentColor" opacity="0.8" />
+              </svg>
+            </div>
+            <h3 data-i18n="track3Title">Reciprocal Space &amp; Phases</h3>
+            <p data-i18n="track3Desc">Ewald sphere, structure factors F(hkl), Fourier electron density, and solving the phase problem.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 1: BEGINNER                                         -->
+      <!-- ========================================================= -->
+      <section id="level-beginner" class="level-banner">
+        <span class="track-badge badge-beginner" data-i18n="level1BannerTag">LEVEL 1 · BEGINNER FOUNDATIONS</span>
+        <h2 data-i18n="level1BannerTitle">Real Space: Periodicity, Unit Cells &amp; Crystal Planes</h2>
+        <p data-i18n="level1BannerDesc">Learn what makes a solid crystalline and how a tiny repeating box defines an entire macroscopic crystal.</p>
+      </section>
+
+      <!-- Chapter 1.1 -->
+      <article id="ch-1-1" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch11Title">1.1 What Is a Crystal?</h3>
+        <div class="chapter-body" data-i18n-html="ch11Body"></div>
+
+        <!-- Inline SVG Diagram: Lattice + Motif = Crystal -->
+        <figure class="diagram-card">
+          <div class="svg-wrap" id="svg-crystal-equation">
+            <svg viewBox="0 0 760 200" class="diagram-svg" role="img" aria-label="Lattice plus Motif equals Crystal Structure">
+              <!-- Box 1: Lattice -->
+              <rect x="10" y="15" width="200" height="150" rx="10" class="svg-panel" />
+              <g class="svg-grid-lines" stroke-dasharray="3 3">
+                <line x1="50" y1="35" x2="50" y2="145" /><line x1="110" y1="35" x2="110" y2="145" /><line x1="170" y1="35" x2="170" y2="145" />
+                <line x1="30" y1="55" x2="190" y2="55" /><line x1="30" y1="95" x2="190" y2="95" /><line x1="30" y1="135" x2="190" y2="135" />
+              </g>
+              <g fill="var(--accent)">
+                <circle cx="50" cy="55" r="4" /><circle cx="110" cy="55" r="4" /><circle cx="170" cy="55" r="4" />
+                <circle cx="50" cy="95" r="4" /><circle cx="110" cy="95" r="4" /><circle cx="170" cy="95" r="4" />
+                <circle cx="50" cy="135" r="4" /><circle cx="110" cy="135" r="4" /><circle cx="170" cy="135" r="4" />
+              </g>
+              <text x="110" y="185" text-anchor="middle" class="svg-label" data-i18n-svg="diagLattice">Lattice (Translation)</text>
+
+              <text x="235" y="98" text-anchor="middle" class="svg-op">+</text>
+
+              <!-- Box 2: Motif -->
+              <rect x="260" y="15" width="160" height="150" rx="10" class="svg-panel" />
+              <g transform="translate(340,92)">
+                <line x1="-18" y1="10" x2="0" y2="-14" stroke="var(--text-muted)" stroke-width="3" />
+                <line x1="18" y1="10" x2="0" y2="-14" stroke="var(--text-muted)" stroke-width="3" />
+                <circle cx="0" cy="-14" r="12" fill="#e11d48" />
+                <circle cx="-18" cy="10" r="8" fill="#0284c7" />
+                <circle cx="18" cy="10" r="8" fill="#0284c7" />
+              </g>
+              <text x="340" y="185" text-anchor="middle" class="svg-label" data-i18n-svg="diagMotif">Motif (Basis Atoms)</text>
+
+              <text x="445" y="98" text-anchor="middle" class="svg-op">=</text>
+
+              <!-- Box 3: Crystal -->
+              <rect x="470" y="15" width="280" height="150" rx="10" class="svg-panel" />
+              <g stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+                <rect x="520" y="55" width="65" height="45" />
+              </g>
+              <g>
+                <!-- 3x2 motif array -->
+                <g transform="translate(520,55)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(585,55)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(650,55)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(715,55)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(520,100)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(585,100)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(650,100)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+                <g transform="translate(715,100)"><line x1="-10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><line x1="10" y1="6" x2="0" y2="-8" stroke="var(--text-muted)" stroke-width="2"/><circle cx="0" cy="-8" r="6.5" fill="#e11d48"/><circle cx="-10" cy="6" r="4.5" fill="#0284c7"/><circle cx="10" cy="6" r="4.5" fill="#0284c7"/></g>
+              </g>
+              <text x="610" y="185" text-anchor="middle" class="svg-label" data-i18n-svg="diagCrystal">Crystal Structure (Unit cell dashed)</text>
+            </svg>
+          </div>
+          <figcaption data-i18n-html="fig11Caption"></figcaption>
+        </figure>
+
+        <!-- Lab 1.1A: States of Matter Animation (Gas, Liquid, Amorphous Solid, Crystalline Solid) -->
+        <div id="lab-states" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 1.1A</span>
+              </div>
+              <h4 data-i18n="lab1aTitle">States of Matter: Gas, Liquid, Amorphous Solid &amp; Crystalline Solid</h4>
+            </div>
+            <button type="button" id="states-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-states" width="760" height="250"></canvas>
+          </div>
+          <div class="data-table-wrap" style="margin-top:0.85rem;" data-i18n-html="statesTableHtml"></div>
+        </div>
+
+        <!-- Lab 1.1B: Crystal vs. Quasicrystal Animation -->
+        <div id="lab-quasicrystal" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 1.1B</span>
+              </div>
+              <h4 data-i18n="lab1bTitle">Crystal vs. Quasicrystal: Real-Space Order &amp; Diffraction Symmetry</h4>
+            </div>
+            <button type="button" id="qc-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-quasicrystal" width="760" height="310"></canvas>
+          </div>
+          <div class="readout-box" id="qc-readout" style="margin-top:0.75rem;" data-i18n-html="qcReadout"></div>
+        </div>
+      </article>
+
+      <!-- Nobel Prizes in X-ray Diffraction / Crystallography -->
+      <article id="nobel-prizes" class="chapter">
+        <h3 class="chapter-title" data-i18n="nobelTitle">Nobel Prizes in X-ray Diffraction &amp; Crystallography</h3>
+        <div class="chapter-body" data-i18n-html="nobelBody"></div>
+      </article>
+
+      <!-- Chapter 1.2 -->
+      <article id="ch-1-2" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch12Title">1.2 The 7 Crystal Systems &amp; 14 Bravais Lattices</h3>
+        <div class="chapter-body" data-i18n-html="ch12Body"></div>
+
+        <!-- Lab 1.2: Interactive 3D Bravais Lattice Explorer -->
+        <div id="lab-bravais" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 1.2</span>
+              </div>
+              <h4 data-i18n="lab1Title">3D Crystal System, Bravais Lattice &amp; Trigonal/Hexagonal Converter</h4>
+            </div>
+            <button type="button" id="bravais-reset" class="btn btn-sm" data-i18n="btnResetView">Reset View</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-bravais" width="520" height="380"></canvas>
+              <div class="canvas-hint" data-i18n="labDragHint">Drag to rotate 3D cell</div>
+              <div id="rh-legend" class="rh-legend" hidden>
+                <span><i class="rh-dot" style="background:#dc2626"></i><span data-i18n="rhLegR">Rhombohedral Primitive (R, 1V, Z=1)</span></span>
+                <span><i class="rh-dot" style="background:#2563eb"></i><span data-i18n="rhLegH">Hexagonal Triple (H, obverse, 3V, Z=3)</span></span>
+                <span><i class="rh-dot" style="background:#d97706"></i><span data-i18n="rhLegInt">2 Internal Points</span></span>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblCrystalSystem">Crystal System</span>
+                <select id="bravais-system"></select>
+              </label>
+              <label class="control-row">
+                <span data-i18n="lblCentering">Bravais Centering</span>
+                <select id="bravais-centering"></select>
+              </label>
+              <div id="trigonal-setting-row" class="trigonal-panel" hidden>
+                <label class="control-row">
+                  <span data-i18n="lblTrigonalSetting">Trigonal Axes Setting (R ↔ H)</span>
+                  <select id="trigonal-setting">
+                    <option value="RH" data-i18n="optTrigRH">R ↔ H 3D Nested Transition (Same Lattice: 1V ↔ 3V)</option>
+                    <option value="R" data-i18n="optTrigR">Rhombohedral Primitive (R) — aᵣ, αᵣ (1V, Z=1)</option>
+                    <option value="H" data-i18n="optTrigH">Hexagonal Triple Cell (H, obverse) — aₕ, cₕ (3V, Z=3)</option>
+                  </select>
+                </label>
+                <div class="slider-grid" style="margin-top:0.5rem;">
+                  <label class="slider-row">
+                    <span><span data-i18n="lblRhBlend">R ↔ H Framing Transition</span>: <strong id="val-rh-blend">50% (R + H)</strong></span>
+                    <input type="range" id="ctrl-rh-blend" min="0" max="100" step="1" value="50">
+                  </label>
+                  <button type="button" id="rh-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnAnimRh">Animate R ↔ H Transition</button>
+                </div>
+              </div>
+              <div class="slider-grid">
+                <label class="slider-row"><span>a (Å): <strong id="val-a">4.0</strong></span><input type="range" id="ctrl-a" min="2.5" max="6.5" step="0.1" value="4.0"></label>
+                <label class="slider-row"><span>b (Å): <strong id="val-b">4.0</strong></span><input type="range" id="ctrl-b" min="2.5" max="6.5" step="0.1" value="4.0"></label>
+                <label class="slider-row"><span>c (Å): <strong id="val-c">4.0</strong></span><input type="range" id="ctrl-c" min="2.5" max="6.5" step="0.1" value="4.0"></label>
+                <label class="slider-row"><span>α (°): <strong id="val-alpha">90</strong></span><input type="range" id="ctrl-alpha" min="60" max="120" step="1" value="90"></label>
+                <label class="slider-row"><span>β (°): <strong id="val-beta">90</strong></span><input type="range" id="ctrl-beta" min="60" max="120" step="1" value="90"></label>
+                <label class="slider-row"><span>γ (°): <strong id="val-gamma">90</strong></span><input type="range" id="ctrl-gamma" min="60" max="120" step="1" value="90"></label>
+              </div>
+              <div class="readout-box" id="bravais-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab1Citation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 1.3 -->
+      <article id="ch-1-3" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch13Title">1.3 Miller Indices (hkl) &amp; Crystal Planes</h3>
+        <div class="chapter-body" data-i18n-html="ch13Body"></div>
+
+        <!-- Lab 1.3A: Interactive 3D Miller Index Visualizer -->
+        <div id="lab-miller" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 1.3A</span>
+              </div>
+              <h4 data-i18n="lab2Title">3D Miller Index (hkl) Plane Visualizer</h4>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="btn btn-sm miller-preset" data-h="1" data-k="0" data-l="0">(100)</button>
+              <button type="button" class="btn btn-sm miller-preset" data-h="1" data-k="1" data-l="0">(110)</button>
+              <button type="button" class="btn btn-sm miller-preset" data-h="1" data-k="1" data-l="1">(111)</button>
+              <button type="button" class="btn btn-sm miller-preset" data-h="2" data-k="1" data-l="0">(210)</button>
+              <button type="button" class="btn btn-sm miller-preset" data-h="1" data-k="-1" data-l="1">(1<span class="miller-bar">1</span>1)</button>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-miller" width="520" height="360"></canvas>
+              <div class="canvas-hint" data-i18n="labDragHint">Drag to rotate 3D cell</div>
+            </div>
+            <div class="lab-controls">
+              <div class="slider-grid">
+                <label class="slider-row"><span>h: <strong id="val-h">1</strong></span><input type="range" id="ctrl-h" min="-5" max="5" step="1" value="1"></label>
+                <label class="slider-row"><span>k: <strong id="val-k">1</strong></span><input type="range" id="ctrl-k" min="-5" max="5" step="1" value="1"></label>
+                <label class="slider-row"><span>l: <strong id="val-l">1</strong></span><input type="range" id="ctrl-l" min="-5" max="5" step="1" value="1"></label>
+              </div>
+              <label class="control-row">
+                <span data-i18n="lblMillerCell">Crystal System / Unit Cell</span>
+                <select id="miller-cell-type">
+                  <option value="cubic" data-i18n="optMillerCubic">Cubic (a=b=c=4.0 Å, 90°)</option>
+                  <option value="tetragonal" data-i18n="optMillerTetra">Tetragonal (a=b=4.0, c=5.6 Å, 90°)</option>
+                  <option value="orthorhombic" data-i18n="optMillerOrtho">Orthorhombic (a=3.5, b=4.5, c=5.5 Å, 90°)</option>
+                  <option value="hexagonal" data-i18n="optMillerHex">Hexagonal (a=b=4.0, c=5.6 Å, γ=120°)</option>
+                  <option value="trigonal" data-i18n="optMillerTrig">Trigonal R (a=b=c=4.4 Å, α=β=γ=75°)</option>
+                  <option value="monoclinic" data-i18n="optMillerMono">Monoclinic (a=4.6, b=3.8, c=5.2 Å, β=106°)</option>
+                  <option value="triclinic" data-i18n="optMillerTri">Triclinic (a=3.8, b=4.5, c=5.3 Å, 80°/105°/112°)</option>
+                </select>
+              </label>
+              <div class="readout-box" id="miller-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab2Citation"></div>
+        </div>
+
+        <!-- Lab 1.3B: Hexagonal Bravais-Miller Notation & Converter -->
+        <div id="lab-hex-mb" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 1.3B</span>
+              </div>
+              <h4 data-i18n="lab2bTitle">Hexagonal Bravais-Miller Notation &amp; Converter: (hkl) ↔ (hkil) and [UVW] ↔ [uvtw]</h4>
+            </div>
+            <button type="button" id="hex-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-hex-mode="plane" data-i18n="tabHexPlane">Planes: (hkl) ↔ (hkil)</button>
+            <button type="button" class="lab-mode-tab" data-hex-mode="dir" data-i18n="tabHexDir">Directions: [UVW] ↔ [uvtw]</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-hex-mb" width="520" height="340"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div class="hex-conv-grid">
+                <label><span id="hex-lbl-1">h</span><input type="number" id="hex-in-1" min="-4" max="4" step="1" value="1" /></label>
+                <label><span id="hex-lbl-2">k</span><input type="number" id="hex-in-2" min="-4" max="4" step="1" value="0" /></label>
+                <label><span id="hex-lbl-3">i = −(h+k)</span><input type="number" id="hex-in-3" value="-1" disabled /></label>
+                <label><span id="hex-lbl-4">l</span><input type="number" id="hex-in-4" min="-4" max="4" step="1" value="0" /></label>
+              </div>
+              <div class="readout-box" id="hex-mb-readout"></div>
+            </div>
+          </div>
+          <div class="lab-legend-box" data-i18n-html="lab2bFormulas"></div>
+          <div class="lab-citation" data-i18n-html="lab2bCitation"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 2: INTERMEDIATE                                     -->
+      <!-- ========================================================= -->
+      <section id="level-intermediate" class="level-banner">
+        <span class="track-badge badge-intermediate" data-i18n="level2BannerTag">LEVEL 2 · INTERMEDIATE CORE</span>
+        <h2 data-i18n="level2BannerTitle">Symmetry Groups &amp; X-Ray Diffraction</h2>
+        <p data-i18n="level2BannerDesc">Discover the strict mathematical rules of crystal symmetry and how X-rays scatter from atomic planes.</p>
+      </section>
+
+      <!-- Chapter 2.1 -->
+      <article id="ch-2-1" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch21Title">2.1 Point Groups &amp; Crystallographic Symmetry</h3>
+        <div class="chapter-body" data-i18n-html="ch21Body"></div>
+
+        <!-- Lab 2.1: 2D Symmetry & Crystallographic Restriction Explorer -->
+        <div id="lab-symmetry" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.1</span>
+              </div>
+              <h4 data-i18n="lab3Title">Point Symmetry &amp; The Forbidden 5-Fold Axis</h4>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-symmetry" width="460" height="360"></canvas>
+              <div class="canvas-hint" data-i18n="labClickHint">Click or drag on canvas to move the chiral motif</div>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblRotOrder">Rotation Axis (n-fold)</span>
+                <select id="sym-order">
+                  <option value="1" data-i18n="optSym1">1 (Identity)</option>
+                  <option value="2" data-i18n="optSym2">2 (2-fold / 180°)</option>
+                  <option value="3" data-i18n="optSym3">3 (3-fold / 120°)</option>
+                  <option value="4" selected data-i18n="optSym4">4 (4-fold / 90°)</option>
+                  <option value="5" data-i18n="optSym5">5 (5-fold / 72° — Forbidden in periodic lattices!)</option>
+                  <option value="6" data-i18n="optSym6">6 (6-fold / 60°)</option>
+                </select>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="sym-mirror" checked />
+                <span data-i18n="lblMirrorToggle">Add Mirror Planes (m)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="sym-tiling" checked />
+                <span data-i18n="lblTilingToggle">Show Lattice Tiling Compatibility</span>
+              </label>
+              <div class="readout-box" id="symmetry-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab3Citation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.2 -->
+      <article id="ch-2-2" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch22Title">2.2 Space Groups, Screw Axes &amp; Glide Planes</h3>
+        <div class="chapter-body" data-i18n-html="ch22Body"></div>
+
+        <!-- Lab 2.2: Interactive Screw Axes & Glide Planes Visualizer -->
+        <div id="lab-spacegroup" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.2</span>
+              </div>
+              <h4 data-i18n="lab3bTitle">3D Screw Axes &amp; Glide Planes Visualizer</h4>
+            </div>
+            <button type="button" id="sg-anim" class="btn btn-sm btn-primary" data-i18n="btnAnimateOp">Animate Operation</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-spacegroup" width="520" height="380"></canvas>
+              <div class="canvas-hint" data-i18n="labDragHint">Drag to rotate 3D cell</div>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblSymElement">Space-Group Symmetry Element</span>
+                <select id="sg-elem">
+                  <option value="2_1" data-i18n="optSg21">Screw Axis 2₁ (along c: 180° + c/2)</option>
+                  <option value="3_1" data-i18n="optSg31">Screw Axis 3₁ (along c: +120° + c/3)</option>
+                  <option value="3_2" data-i18n="optSg32">Screw Axis 3₂ (along c: +240° + c/3, left-handed)</option>
+                  <option value="4_1" data-i18n="optSg41">Screw Axis 4₁ (along c: 90° + c/4)</option>
+                  <option value="4_2" data-i18n="optSg42">Screw Axis 4₂ (along c: 90° + c/2)</option>
+                  <option value="6_3" data-i18n="optSg63">Screw Axis 6₃ (along c: 60° + c/2)</option>
+                  <option value="glide_a" data-i18n="optSgGa">Glide Plane a ⊥ b (mirror + a/2)</option>
+                  <option value="glide_c" data-i18n="optSgGc">Glide Plane c ⊥ b (mirror + c/2)</option>
+                  <option value="glide_n" data-i18n="optSgGn">Diagonal Glide n ⊥ b (mirror + (a+c)/2)</option>
+                  <option value="glide_d" data-i18n="optSgGd">Diamond Glide d ⊥ b (mirror + (a+c)/4)</option>
+                </select>
+              </label>
+              <div class="slider-grid">
+                <label class="slider-row"><span><span data-i18n="lblOpProgress">Operation Step</span>: <strong id="val-sg-step">100%</strong></span><input type="range" id="ctrl-sg-step" min="0" max="100" step="1" value="100"></label>
+              </div>
+              <div class="readout-box" id="sg-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab3bCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.3 -->
+      <article id="ch-2-3" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch23Title">2.3 X-rays &amp; Bragg's Law</h3>
+        <div class="chapter-body" data-i18n-html="ch23Body"></div>
+
+        <!-- Lab 2.3: Bragg's Law Simulator -->
+        <div id="lab-bragg" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.3</span>
+              </div>
+              <h4 data-i18n="lab4Title">Bragg's Law &amp; Wave Interference Simulator</h4>
+            </div>
+            <button type="button" id="bragg-snap" class="btn btn-sm btn-primary" data-i18n="btnSnapBragg">Snap to n=1 Peak</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-bragg" width="520" height="360"></canvas>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblXraySource">X-ray Source / Energy (5–50 keV)</span>
+                <select id="bragg-source">
+                  <option value="8.04">Cu Kα: 1.5418 Å (8.04 keV)</option>
+                  <option value="17.45">Mo Kα: 0.7107 Å (17.45 keV)</option>
+                  <option value="22.10">Ag Kα: 0.5609 Å (22.10 keV)</option>
+                  <option value="12.40" data-i18n="optBraggSync">Synchrotron: 1.0000 Å (12.40 keV)</option>
+                  <option value="35.00" data-i18n="optBraggHigh">High-Energy Synchrotron: 0.3542 Å (35.00 keV)</option>
+                  <option value="custom" data-i18n="optBraggCustom">Custom</option>
+                </select>
+              </label>
+              <div class="slider-grid">
+                <label class="slider-row"><span><span data-i18n="lblXrayEnergy">Energy E (keV)</span>: <strong id="val-energy">8.04 (1.5418 Å)</strong></span><input type="range" id="ctrl-energy" min="5.0" max="50.0" step="0.01" value="8.04"></label>
+                <label class="slider-row"><span>d (Å): <strong id="val-d">2.50</strong></span><input type="range" id="ctrl-d" min="0.80" max="4.50" step="0.05" value="2.50"></label>
+                <label class="slider-row"><span>θ (°): <strong id="val-theta">18.0</strong></span><input type="range" id="ctrl-theta" min="3.0" max="90.0" step="0.2" value="18.0"></label>
+              </div>
+              <div class="readout-box" id="bragg-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab4Citation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.4 -->
+      <article id="ch-2-4" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch24Title">2.4 Experimental Instruments: Sources, Goniometers, Detectors &amp; Mounting</h3>
+        <div class="chapter-body" data-i18n-html="ch24Body"></div>
+
+        <!-- Lab 2.4: Interactive Instrument Visualizer for Beginners -->
+        <div id="lab-instruments" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.4</span>
+              </div>
+              <h4 data-i18n="lab3cTitle">Beginner's Instrument Visual Guide: Sources, Goniometers, Detectors &amp; Mounting</h4>
+            </div>
+            <button type="button" id="inst-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-inst-mode="sources" data-i18n="tabInstSources">X-ray Sources (Brilliance)</button>
+            <button type="button" class="lab-mode-tab" data-inst-mode="goniometers" data-i18n="tabInstGoni">Goniometers</button>
+            <button type="button" class="lab-mode-tab" data-inst-mode="detectors" data-i18n="tabInstDet">Detectors</button>
+            <button type="button" class="lab-mode-tab" data-inst-mode="mounting" data-i18n="tabInstMount">Sample Mounting</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-instruments" width="760" height="330"></canvas>
+          </div>
+          <div class="readout-box" id="inst-readout" style="margin-top:0.75rem;"></div>
+          <div class="lab-citation" data-i18n-html="lab3cCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.5 (includes integrated Extreme & Time-Resolved XRD, formerly 3.6) -->
+      <article id="ch-2-5" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch25Title">2.5 Synchrotron Sources, Micro-XRD Mapping &amp; Extreme / Time-Resolved Crystallography</h3>
+        <div class="chapter-body" data-i18n-html="ch25Body"></div>
+
+        <!-- Lab 2.5: Integrated Synchrotron Mapping + High-Pressure (DAC), Photo-, Pump–Probe & Serial Lab -->
+        <div id="lab-mapping" class="lab-card">
+          <span id="lab-frontier" style="display:block;scroll-margin-top:76px;"></span>
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.5</span>
+              </div>
+              <h4 data-i18n="lab3dTitle">Synchrotron Micro-XRD Mapping &amp; Extreme / Time-Resolved Crystallography Lab</h4>
+            </div>
+            <button type="button" id="fr-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-fr-mode="mapping" data-i18n="tabFrMap">Micro-XRD Mapping</button>
+            <button type="button" class="lab-mode-tab" data-fr-mode="dac" data-i18n="tabFrDac">High-Pressure (DAC)</button>
+            <button type="button" class="lab-mode-tab" data-fr-mode="photo" data-i18n="tabFrPhoto">Photocrystallography</button>
+            <button type="button" class="lab-mode-tab" data-fr-mode="pump" data-i18n="tabFrPump">Pump–Probe (TR)</button>
+            <button type="button" class="lab-mode-tab" data-fr-mode="serial" data-i18n="tabFrSerial">Serial (SFX / SSX)</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-frontier" width="640" height="360"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div id="fr-mapping-controls" class="slider-grid">
+                <label class="slider-row"><span><span data-i18n="lblMapPos">Beam Position Across Width (Outer → Inner)</span>: <strong id="val-map-x">0 μm</strong></span><input type="range" id="ctrl-map-x" min="-100" max="100" step="1" value="0"></label>
+                <label class="slider-row"><span><span data-i18n="lblMapBend">Flexible Crystal Curvature</span>: <strong id="val-map-bend">65%</strong></span><input type="range" id="ctrl-map-bend" min="0" max="100" step="2" value="65"></label>
+              </div>
+              <div id="fr-dac-controls" class="slider-grid" hidden>
+                <label class="slider-row"><span><span data-i18n="lblDacP">Pressure P (GPa)</span>: <strong id="val-dac-p">0.0 GPa</strong></span><input type="range" id="ctrl-dac-p" min="0" max="50" step="0.5" value="0"></label>
+              </div>
+              <div id="fr-photo-controls" class="slider-grid" hidden>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="ctrl-photo-led" checked />
+                  <span data-i18n="lblPhotoLed">UV / Visible LED Illumination ON</span>
+                </label>
+                <label class="slider-row"><span><span data-i18n="lblPhotoConv">Excited-State Conversion (%)</span>: <strong id="val-photo-conv">40%</strong></span><input type="range" id="ctrl-photo-conv" min="0" max="100" step="1" value="40"></label>
+              </div>
+              <div id="fr-pump-controls" class="slider-grid" hidden>
+                <label class="slider-row"><span><span data-i18n="lblPumpDt">Pump–Probe Time Delay Δt</span>: <strong id="val-pump-dt">1.0 ps</strong></span><input type="range" id="ctrl-pump-dt" min="0" max="100" step="1" value="25"></label>
+              </div>
+              <div id="fr-serial-controls" class="slider-grid" hidden>
+                <label class="slider-row"><span><span data-i18n="lblSerialRate">Jet Hit Rate (%)</span>: <strong id="val-serial-rate">25%</strong></span><input type="range" id="ctrl-serial-rate" min="5" max="80" step="5" value="25"></label>
+                <button type="button" id="fr-serial-reset" class="btn btn-sm" data-i18n="btnSerialReset">Reset Collected Frames</button>
+              </div>
+              <div class="readout-box" id="fr-readout"></div>
+            </div>
+          </div>
+          <div class="lab-legend-box" id="fr-legend-box" data-i18n-html="lab3dLegend"></div>
+          <div class="lab-citation" data-i18n-html="lab3dCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.6: Neutron & Laue Diffraction -->
+      <article id="ch-2-6" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch26Title">2.6 Neutron Diffraction &amp; Laue (White / Pink Beam) Diffraction</h3>
+        <div class="chapter-body" data-i18n-html="ch26Body"></div>
+
+        <!-- Lab 2.6: Neutron vs X-ray & Laue (White/Pink Beam) Simulator -->
+        <div id="lab-neutron-laue" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 2.6</span>
+              </div>
+              <h4 data-i18n="lab4bTitle">Neutron vs. X-Ray Scattering &amp; Laue White/Pink Beam Lab</h4>
+            </div>
+            <button type="button" id="nl-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-nl-mode="laue" data-i18n="tabNlLaue">Laue (White / Pink Beam)</button>
+            <button type="button" class="lab-mode-tab" data-nl-mode="neutron" data-i18n="tabNlNeutron">X-Ray vs. Neutron Scattering</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-nl" width="520" height="360"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div id="nl-laue-controls">
+                <label class="control-row">
+                  <span data-i18n="lblLaueBeam">Beam Spectrum</span>
+                  <select id="nl-beam-type">
+                    <option value="white" data-i18n="optLaueWhite">White Beam (Broad 0.4–2.5 Å, polychromatic)</option>
+                    <option value="pink" data-i18n="optLauePink">Pink Beam (ΔE/E ≈ 5%, narrow bandpass)</option>
+                    <option value="mono" data-i18n="optLaueMono">Monochromatic (single λ = 1.0 Å)</option>
+                  </select>
+                </label>
+                <div class="slider-grid" style="margin-top:0.5rem;">
+                  <label class="slider-row"><span><span data-i18n="lblCrystalRot">Crystal Angle ω (°)</span>: <strong id="val-nl-omega">15</strong></span><input type="range" id="ctrl-nl-omega" min="0" max="90" step="0.5" value="15"></label>
+                  <label class="slider-row"><span><span data-i18n="lblLaueGeom">Geometry</span>: <strong id="val-nl-geom">Transmission</strong></span>
+                    <select id="nl-geom">
+                      <option value="transmission" data-i18n="optLaueTrans">Transmission Laue (Detector behind crystal)</option>
+                      <option value="back" data-i18n="optLaueBack">Back-Reflection Laue (Crystal orientation)</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div id="nl-neutron-controls" hidden>
+                <label class="control-row">
+                  <span data-i18n="lblNeutronProbe">Highlight Probe</span>
+                  <select id="nl-probe">
+                    <option value="both" data-i18n="optNlBoth">Compare Both (X-ray f vs. Neutron b_c)</option>
+                    <option value="hydrogen" data-i18n="optNlIso">Isotope Contrast: ¹H (−3.74 fm) vs. ²H / D (+6.67 fm)</option>
+                    <option value="magnetic" data-i18n="optNlMag">Magnetic Scattering (Unpaired Electron Spins)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="readout-box" id="nl-readout"></div>
+            </div>
+          </div>
+          <div class="lab-legend-box" id="nl-legend" data-i18n-html="lab4bLegend"></div>
+          <div class="lab-citation" data-i18n-html="lab4bCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 2.7: Crystallographic Databases -->
+      <article id="ch-2-7" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch27Title">2.7 Crystallographic Databases: Powder &amp; Single-Crystal</h3>
+        <div class="chapter-body" data-i18n-html="ch27Body"></div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- LEVEL 3: ADVANCED                                         -->
+      <!-- ========================================================= -->
+      <section id="level-advanced" class="level-banner">
+        <span class="track-badge badge-advanced" data-i18n="level3BannerTag">LEVEL 3 · ADVANCED CRYSTALLOGRAPHY</span>
+        <h2 data-i18n="level3BannerTitle">Reciprocal Space, Structure Factors &amp; The Phase Problem</h2>
+        <p data-i18n="level3BannerDesc">Connect diffraction spots to 3D electron density via Fourier transforms and understand how crystallographers recover lost phases.</p>
+      </section>
+
+      <!-- Chapter 3.1 -->
+      <article id="ch-3-1" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch31Title">3.1 Reciprocal Lattice &amp; The Ewald Sphere</h3>
+        <div class="chapter-body" data-i18n-html="ch31Body"></div>
+
+        <!-- Lab 3.1: Ewald Sphere Simulator -->
+        <div id="lab-ewald" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.1</span>
+              </div>
+              <h4 data-i18n="lab5aTitle">Ewald Sphere &amp; Systematic Extinction Simulator</h4>
+            </div>
+            <button type="button" id="ewald-spin" class="btn btn-sm" data-i18n="btnToggleSpin">Auto-Rotate Crystal</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-ewald" width="520" height="380"></canvas>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblEwaldBeamMode">Beam Mode (Monochromatic / Pink / White)</span>
+                <select id="ewald-beam-mode">
+                  <option value="mono" data-i18n="optEwaldMono">Monochromatic (ΔE/E ≈ 0.1%, sharp sphere)</option>
+                  <option value="pink" data-i18n="optEwaldPink">Pink Beam (ΔE/E = 5%, thin bandpass shell)</option>
+                  <option value="white" data-i18n="optEwaldWhite">White / Laue Beam (Broad bandpass shell)</option>
+                </select>
+              </label>
+              <div class="slider-grid">
+                <label class="slider-row"><span><span data-i18n="lblCrystalRot">Crystal Angle ω (°)</span>: <strong id="val-omega">22</strong></span><input type="range" id="ctrl-omega" min="0" max="360" step="0.5" value="22"></label>
+                <label class="slider-row"><span><span data-i18n="lblXrayEnergy">Energy E₀ (keV)</span>: <strong id="val-ewald-energy">12.40 (1.000 Å)</strong></span><input type="range" id="ctrl-ewald-energy" min="5.0" max="50.0" step="0.1" value="12.4"></label>
+                <label class="slider-row"><span><span data-i18n="lblBandwidth">X-ray Bandwidth ΔE/E (%)</span>: <strong id="val-ewald-bw">0.1%</strong></span><input type="range" id="ctrl-ewald-bw" min="0.1" max="60.0" step="0.1" value="0.1"></label>
+              </div>
+              <label class="control-row">
+                <span data-i18n="lblExtinctionRule">Lattice Centering Extinctions</span>
+                <select id="ewald-centering">
+                  <option value="P" data-i18n="optEwaldP">Primitive (P) — All (hk0) allowed</option>
+                  <option value="I" data-i18n="optEwaldI">Body-Centered (I) — h+k = even only</option>
+                  <option value="F" data-i18n="optEwaldF">Face-Centered (F) — h, k same parity</option>
+                </select>
+              </label>
+              <div class="readout-box" id="ewald-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab5aCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 3.2 -->
+      <article id="ch-3-2" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch32Title">3.2 Structure Factor F(hkl) &amp; Electron Density</h3>
+        <div class="chapter-body" data-i18n-html="ch32Body"></div>
+
+        <!-- Lab 3.2A: Fourier Phase Problem Simulator -->
+        <div id="lab-fourier" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.2A</span>
+              </div>
+              <h4 data-i18n="lab5bTitle">1D Fourier Synthesis &amp; The Phase Problem</h4>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-fourier" width="520" height="330"></canvas>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblPhaseMode">Fourier Reconstruction Mode</span>
+                <select id="fourier-mode">
+                  <option value="true" data-i18n="optFTrue">True |F(h)| + True Phases φ(h) (Exact Crystal)</option>
+                  <option value="zero-phase" data-i18n="optFZero">True |F(h)| + Zero Phases φ=0 (Phase Lost!)</option>
+                  <option value="random-phase" data-i18n="optFRand">True |F(h)| + Random Phases (Noise!)</option>
+                  <option value="unit-amp" data-i18n="optFUnit">Uniform |F(h)|=1 + True Phases (Peaks Survive!)</option>
+                </select>
+              </label>
+              <div class="slider-grid">
+                <label class="slider-row"><span><span data-i18n="lblResolution">Max Order h_max</span>: <strong id="val-hmax">10</strong></span><input type="range" id="ctrl-hmax" min="2" max="20" step="1" value="10"></label>
+                <label class="slider-row"><span><span data-i18n="lblBfactor">Thermal B-factor</span>: <strong id="val-bfac">1.0</strong></span><input type="range" id="ctrl-bfac" min="0.0" max="8.0" step="0.5" value="1.0"></label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="fourier-show-waves" checked />
+                <span data-i18n="lblShowFourierWaves">Show Individual Cosine Waves (Fourier Synthesis)</span>
+              </label>
+              <div class="readout-box" id="fourier-readout"></div>
+            </div>
+          </div>
+          <div class="lab-legend-box" data-i18n-html="lab5bLegend"></div>
+          <div class="lab-citation" data-i18n-html="lab5bCitation"></div>
+        </div>
+
+        <!-- Lab 3.2B: Live 2D Fourier Transform & Cross-Phasing Lab (inspired by Kevin Cowtan) -->
+        <div id="lab-fft2d" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.2B</span>
+              </div>
+              <h4 data-i18n="lab5b2dTitle">2D Fourier Transform &amp; Cross-Phasing Visualizer (|F(hk)| vs. φ(hk))</h4>
+            </div>
+            <button type="button" id="fft2d-anim-btn" class="btn btn-sm" data-i18n="btnFftResSweep">Animate Resolution Cutoff</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-fft-mode="trueA" data-i18n="tabFftTrueA">True A (|F_A|, φ_A)</button>
+            <button type="button" class="lab-mode-tab" data-fft-mode="trueB" data-i18n="tabFftTrueB">True B (|F_B|, φ_B)</button>
+            <button type="button" class="lab-mode-tab" data-fft-mode="mixAB" data-i18n="tabFftMixAB">Mix: |F_A| + φ_B (B Wins!)</button>
+            <button type="button" class="lab-mode-tab" data-fft-mode="mixBA" data-i18n="tabFftMixBA">Mix: |F_B| + φ_A (A Wins!)</button>
+            <button type="button" class="lab-mode-tab" data-fft-mode="zeroPhi" data-i18n="tabFftZero">Zero Phase (|F_A|, φ=0)</button>
+          </div>
+          <div class="fft2d-grid">
+            <div class="fft2d-tile"><canvas id="fft-orig-a" width="64" height="64"></canvas><span data-i18n="fftLblA">Object A: Ring + Dot</span></div>
+            <div class="fft2d-tile"><canvas id="fft-orig-b" width="64" height="64"></canvas><span data-i18n="fftLblB">Object B: Asymmetric Cross</span></div>
+            <div class="fft2d-tile"><canvas id="fft-spec" width="64" height="64"></canvas><span data-i18n="fftLblSpec">Active |F(hk)| (Log Amp)</span></div>
+            <div class="fft2d-tile"><canvas id="fft-recon" width="64" height="64"></canvas><span data-i18n="fftLblRecon">Inverse FT ρ(x,y)</span></div>
+          </div>
+          <div class="slider-grid" style="margin-top:0.65rem;">
+            <label class="slider-row"><span><span data-i18n="lblFftRes">Resolution Cutoff (h,k max)</span>: <strong id="val-fft-res">32 / 32</strong></span><input type="range" id="ctrl-fft-res" min="2" max="32" step="1" value="32"></label>
+          </div>
+          <div class="readout-box" id="fft2d-readout" style="margin-top:0.65rem;"></div>
+          <div class="lab-legend-box" data-i18n-html="lab5b2dLegend"></div>
+          <div class="lab-citation" data-i18n-html="lab5b2dCitation"></div>
+        </div>
+
+        <!-- Lab 3.2C: Structure Factor Calculator & Argand Diagram -->
+        <div id="lab-sf" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.2C</span>
+              </div>
+              <h4 data-i18n="lab5cTitle">Structure Factor F(hkl) Calculator &amp; Argand Phase Lab</h4>
+            </div>
+            <div class="sf-preset-row">
+              <button type="button" class="btn btn-sm sf-hkl-preset" data-h="1" data-k="1" data-l="1">(111)</button>
+              <button type="button" class="btn btn-sm sf-hkl-preset" data-h="2" data-k="0" data-l="0">(200)</button>
+              <button type="button" class="btn btn-sm sf-hkl-preset" data-h="2" data-k="2" data-l="0">(220)</button>
+              <button type="button" class="btn btn-sm sf-hkl-preset" data-h="1" data-k="0" data-l="0">(100)</button>
+              <button type="button" class="btn btn-sm sf-hkl-preset" data-h="0" data-k="0" data-l="6">(006)</button>
+              <div class="sf-zoom-bar" role="group" aria-label="Zoom controls">
+                <button type="button" id="sf-zoom-out" class="btn btn-sm" title="Zoom Out">−</button>
+                <span id="sf-zoom-val" class="sf-zoom-label">1.0×</span>
+                <button type="button" id="sf-zoom-in" class="btn btn-sm" title="Zoom In">+</button>
+                <button type="button" id="sf-zoom-fit" class="btn btn-sm" data-i18n="btnSfFit">Fit</button>
+                <button type="button" id="sf-zoom-reset" class="btn btn-sm" data-i18n="btnSfReset">1×</button>
+              </div>
+            </div>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-sf" width="520" height="340"></canvas>
+              <div class="canvas-hint" data-i18n="sfDiagramHint">Complex Argand plane: atomic scattering vectors summed head-to-tail into F(hkl)</div>
+            </div>
+            <div class="lab-controls">
+              <label class="control-row">
+                <span data-i18n="lblSfCrystal">Crystal Example</span>
+                <select id="sf-crystal">
+                  <option value="nacl" data-i18n="optSfNaCl">NaCl (Rock Salt, Fm3̄m)</option>
+                  <option value="diamond" data-i18n="optSfDiamond">Diamond / Si (Fd3̄m)</option>
+                  <option value="cscl" data-i18n="optSfCsCl">CsCl (Pm3̄m)</option>
+                  <option value="ruby" data-i18n="optSfRuby">Ruby / Corundum (α-Al₂O₃:Cr³⁺, R3̄c hex)</option>
+                  <option value="rutile" data-i18n="optSfRutile">Rutile TiO₂ (P4₂/mnm)</option>
+                </select>
+              </label>
+              <div class="slider-grid">
+                <label class="slider-row"><span>h: <strong id="val-sf-h">1</strong></span><input type="range" id="ctrl-sf-h" min="-3" max="4" step="1" value="1"></label>
+                <label class="slider-row"><span>k: <strong id="val-sf-k">1</strong></span><input type="range" id="ctrl-sf-k" min="-3" max="4" step="1" value="1"></label>
+                <label class="slider-row"><span>l: <strong id="val-sf-l">1</strong></span><input type="range" id="ctrl-sf-l" min="-3" max="6" step="1" value="1"></label>
+              </div>
+              <div class="readout-box" id="sf-readout"></div>
+            </div>
+          </div>
+          <div class="lab-legend-box" id="sf-color-legend"></div>
+          <div class="lab-citation" data-i18n-html="lab5cCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 3.3 -->
+      <article id="ch-3-3" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch33Title">3.3 Solving the Phase Problem &amp; Structure Refinement</h3>
+        <div class="chapter-body" data-i18n-html="ch33Body"></div>
+
+        <!-- Lab 3.3: Animated Phase Problem & Modern Phasing Methods -->
+        <div id="lab-phasing" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.3</span>
+              </div>
+              <h4 data-i18n="lab5dTitle">Animated Guide: The Phase Problem &amp; Modern Phasing Methods</h4>
+            </div>
+            <button type="button" id="ph-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-ph-mode="problem" data-i18n="tabPhProblem">Phase Problem</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="direct" data-i18n="tabPhDirect">Direct Methods</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="patterson" data-i18n="tabPhPatterson">Patterson</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="flip" data-i18n="tabPhFlip">Charge Flipping</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="sad" data-i18n="tabPhSad">SAD/MAD &amp; MR</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="expand" data-i18n="tabPhExpand">Structure Expansion</button>
+            <button type="button" class="lab-mode-tab" data-ph-mode="ai" data-i18n="tabPhAi">AI / Deep Learning (PhAI)</button>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="canvas-phasing" width="760" height="330"></canvas>
+          </div>
+          <div class="readout-box" id="ph-readout" style="margin-top:0.7rem;"></div>
+          <div class="lab-citation" data-i18n-html="lab5dCitation"></div>
+        </div>
+      </article>
+
+      <!-- Chapter 3.4 -->
+      <article id="ch-3-4" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch34Title">3.4 Practical Crystallography: Errors, Pitfalls &amp; Validation</h3>
+        <div class="chapter-body" data-i18n-html="ch34Body"></div>
+      </article>
+
+      <!-- Chapter 3.5: Special Topics — Twinning & Modulated Structures -->
+      <article id="ch-3-5" class="chapter">
+        <h3 class="chapter-title" data-i18n="ch35Title">3.5 Special Topics: Twinning &amp; Commensurate / Incommensurate Structures</h3>
+        <div class="chapter-body" data-i18n-html="ch35Body"></div>
+
+        <!-- Lab 3.5: Twinning & Modulated Structures Simulator -->
+        <div id="lab-special" class="lab-card">
+          <div class="lab-header">
+            <div>
+              <div class="lab-badge-row">
+                <span class="lab-id-tag">Lab 3.5</span>
+              </div>
+              <h4 data-i18n="lab6aTitle">Twinning &amp; Commensurate / Incommensurate Modulation Lab</h4>
+            </div>
+            <button type="button" id="sp-anim-btn" class="btn btn-sm btn-primary" data-i18n="btnToggleAnim">Pause / Play</button>
+          </div>
+          <div class="lab-mode-tabs" role="tablist">
+            <button type="button" class="lab-mode-tab active" data-sp-mode="twin" data-i18n="tabSpTwin">Crystal Twinning</button>
+            <button type="button" class="lab-mode-tab" data-sp-mode="mod" data-i18n="tabSpMod">Commensurate vs. Incommensurate</button>
+          </div>
+          <div class="lab-grid">
+            <div class="canvas-stage">
+              <canvas id="canvas-special" width="520" height="360"></canvas>
+            </div>
+            <div class="lab-controls">
+              <div id="sp-twin-controls">
+                <label class="control-row">
+                  <span data-i18n="lblTwinType">Twinning Type</span>
+                  <select id="sp-twin-type">
+                    <option value="merohedral" data-i18n="optTwinMero">Merohedral (Exact overlap of reciprocal lattices)</option>
+                    <option value="pseudo" data-i18n="optTwinPseudo">Pseudo-merohedral (Slight spot splitting)</option>
+                    <option value="nonmero" data-i18n="optTwinNonMero">Non-merohedral (Tilted distinct twin domains)</option>
+                  </select>
+                </label>
+                <div class="slider-grid" style="margin-top:0.5rem;">
+                  <label class="slider-row"><span><span data-i18n="lblTwinFrac">Twin Fraction α (BASF)</span>: <strong id="val-twin-alpha">0.35</strong></span><input type="range" id="ctrl-twin-alpha" min="0" max="0.5" step="0.01" value="0.35"></label>
+                  <label class="slider-row"><span><span data-i18n="lblTwinAngle">Domain Misorientation (°)</span>: <strong id="val-twin-ang">18</strong></span><input type="range" id="ctrl-twin-ang" min="0" max="35" step="1" value="18"></label>
+                </div>
+              </div>
+              <div id="sp-mod-controls" hidden>
+                <label class="control-row">
+                  <span data-i18n="lblModPreset">Modulation Vector q</span>
+                  <select id="sp-mod-preset">
+                    <option value="0.5" data-i18n="optModHalf">Commensurate: q = 1/2 (2× supercell)</option>
+                    <option value="0.3333" data-i18n="optModThird">Commensurate: q = 1/3 (3× supercell)</option>
+                    <option value="0.61803" data-i18n="optModGolden">Incommensurate: q = 1/φ ≈ 0.618 (aperiodic!)</option>
+                    <option value="0.41421" data-i18n="optModSqrt2">Incommensurate: q = √2 − 1 ≈ 0.414 (aperiodic!)</option>
+                  </select>
+                </label>
+                <div class="slider-grid" style="margin-top:0.5rem;">
+                  <label class="slider-row"><span><span data-i18n="lblModQ">q (in units of a*)</span>: <strong id="val-mod-q">0.500</strong></span><input type="range" id="ctrl-mod-q" min="0.15" max="0.85" step="0.005" value="0.5"></label>
+                  <label class="slider-row"><span><span data-i18n="lblModAmp">Modulation Amplitude A</span>: <strong id="val-mod-amp">0.26</strong></span><input type="range" id="ctrl-mod-amp" min="0.0" max="0.40" step="0.02" value="0.26"></label>
+                </div>
+              </div>
+              <div class="readout-box" id="sp-readout"></div>
+            </div>
+          </div>
+          <div class="lab-citation" data-i18n-html="lab6aCitation"></div>
+        </div>
+      </article>
+
+      <!-- ========================================================= -->
+      <!-- SELF-CHECK QUIZ (100-Q BANK PER LEVEL, SHOW 10 RANDOM)    -->
+      <!-- ========================================================= -->
+      <section id="knowledge-check" class="chapter quiz-section">
+        <h3 class="chapter-title" data-i18n="quizTitle">Self-Check Quiz (100-Question Bank per Level)</h3>
+        <p class="quiz-intro" data-i18n="quizIntro">Showing 10 random questions per level from a 100-question bank. Click "Next Random 10" for a fresh set with instant explanations.</p>
+
+        <div class="quiz-toolbar">
+          <div class="quiz-tabs" role="tablist">
+            <button type="button" class="quiz-tab active" data-quiz-level="beginner" data-i18n="quizTabBeginner">Beginner (100 bank)</button>
+            <button type="button" class="quiz-tab" data-quiz-level="intermediate" data-i18n="quizTabIntermediate">Intermediate (100 bank)</button>
+            <button type="button" class="quiz-tab" data-quiz-level="advanced" data-i18n="quizTabAdvanced">Advanced (100 bank)</button>
+          </div>
+          <div class="quiz-stats">
+            <span id="quiz-score-badge" class="quiz-score-pill">0 / 10</span>
+            <button type="button" id="quiz-refresh-btn" class="btn btn-sm btn-primary" data-i18n="quizRefreshBtn">↻ Next Random 10</button>
+            <button type="button" id="quiz-reset-btn" class="btn btn-sm" data-i18n="quizResetBtn">Reset Set</button>
+          </div>
+        </div>
+        <div id="quiz-bank-meta" class="quiz-bank-meta"></div>
+
+        <div id="quiz-container" class="quiz-grid"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PRIVATE MESSAGE TO WEBSITE OWNER                          -->
+      <!-- ========================================================= -->
+      <section id="contact-owner" class="chapter contact-section">
+        <div class="contact-header-row">
+          <div>
+            <h3 class="chapter-title" style="border-bottom:none;padding-bottom:0;margin-bottom:0.35rem;" data-i18n="contactTitle">Leave a Private Message</h3>
+            <p class="contact-sub" data-i18n="contactIntro">Have a question or suggestion? Send a private message to the site owner. Your email is used solely to send you an automated reply notification—the owner's contact details remain completely private.</p>
+          </div>
+          <button type="button" id="open-owner-inbox-btn" class="btn btn-sm" data-i18n="btnOwnerInbox">Owner Inbox</button>
+        </div>
+
+        <form id="reader-msg-form" class="msg-form">
+          <div class="msg-form-grid">
+            <label class="control-row">
+              <span data-i18n="lblReaderName">Your Name</span>
+              <input type="text" id="msg-name" required maxlength="80" placeholder="e.g. Alex Chen" />
+            </label>
+            <label class="control-row">
+              <span data-i18n="lblReaderEmail">Your Email (for reply notification)</span>
+              <input type="email" id="msg-email" required maxlength="120" placeholder="you@example.com" />
+            </label>
+          </div>
+          <label class="control-row">
+            <span data-i18n="lblMsgTopic">Topic / Chapter</span>
+            <input type="text" id="msg-topic" required maxlength="120" placeholder="e.g. Question about Ewald Sphere (3.1)" />
+          </label>
+          <label class="control-row">
+            <span data-i18n="lblMsgBody">Private Message</span>
+            <textarea id="msg-body" rows="4" required maxlength="2000" placeholder="Write your private message to the website owner..."></textarea>
+          </label>
+          <div class="msg-form-actions">
+            <button type="submit" id="msg-submit-btn" class="btn btn-primary" data-i18n="btnSendMsg">Send Private Message</button>
+            <span class="privacy-note" data-i18n="msgPrivacyNote">🔒 Stored privately on the server. Not visible to other readers.</span>
+          </div>
+          <div id="msg-status" class="msg-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CITATIONS & NON-PROFIT RESOURCES                          -->
+      <!-- ========================================================= -->
+      <section id="citations" class="chapter citations-section">
+        <h3 class="chapter-title" data-i18n="citationsTitle">Citations, Non-Profit Educational Sources &amp; Further Reading</h3>
+        <div class="chapter-body" data-i18n-html="citationsBody"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p data-i18n-html="footerText"></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Owner Private Inbox Modal -->
+  <div id="owner-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+      <div class="modal-head">
+        <h3 id="owner-modal-title" data-i18n="ownerModalTitle">Owner Private Inbox &amp; Auto-Reply</h3>
+        <button type="button" id="close-owner-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div id="owner-login-view" class="modal-body">
+        <p class="modal-desc" data-i18n="ownerLoginDesc">Sign in with your server owner password to view reader messages and send private replies (which automatically email a notification to the reader without exposing your contact info).</p>
+        <form id="owner-login-form" class="msg-form">
+          <label class="control-row">
+            <span data-i18n="lblOwnerPass">Owner Password</span>
+            <input type="password" id="owner-password-input" required placeholder="••••••••" />
+          </label>
+          <div class="msg-form-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="btnOwnerSignIn">Sign In</button>
+          </div>
+          <div id="owner-login-status" class="msg-status"></div>
+        </form>
+      </div>
+
+      <div id="owner-inbox-view" class="modal-body" hidden>
+        <div class="inbox-topbar">
+          <span id="inbox-count-label"></span>
+          <div class="inbox-topbar-actions">
+            <button type="button" id="refresh-inbox-btn" class="btn btn-sm" data-i18n="btnRefreshInbox">Refresh</button>
+            <button type="button" id="owner-logout-btn" class="btn btn-sm" data-i18n="btnOwnerLogout">Sign Out</button>
+          </div>
+        </div>
+        <div id="owner-messages-list" class="inbox-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=20261229c"></script>
+  <script src="js/quizzes.js?v=20261229c"></script>
+  <script src="js/labs.js?v=20261229c"></script>
+  <script src="js/app.js?v=20261229c"></script>
+</body>
+</html>
